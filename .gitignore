@@ -1,0 +1,11 @@
+# 예전 그림 보관 폴더 (올리지 않음)
+images/faces-old/
+images/hero-old/
+images/og-old/
+
+# 이 PC의 미리보기 설정
+.claude/
+
+# 한글이 열려 있을 때 생기는 임시 파일
+~$*
+*.tmp
