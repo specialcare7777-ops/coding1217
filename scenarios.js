@@ -63,7 +63,7 @@ const SCENARIOS = [
         choices: [
           { kind: "good", score: 15,
             text: "강민호 님, 오래 기다리시게 해서 정말 죄송합니다. 지금 바로 대기 순서를 확인해 드리겠습니다.",
-            reaction: "...빨리 좀 확인해 봐요.", reactionMood: "upset" },
+            reaction: "그래요, 빨리 좀 확인해 줘요. 고마워요.", reactionMood: "happy" },
           { kind: "soso", score: 0,
             text: "죄송합니다. 오늘 환자분들이 좀 많으셔서요.",
             reaction: "환자 많은 게 내 탓이에요?", reactionMood: "angry" },
@@ -79,7 +79,7 @@ const SCENARIOS = [
         choices: [
           { kind: "good", score: 15,
             text: "처음 안내해 드린 시간보다 길어져서 죄송합니다. 확인해 보니 앞에 두 분이 계셔서 약 15분 더 걸릴 예정입니다.",
-            reaction: "15분... 이번엔 정확한 거죠?", reactionMood: "upset" },
+            reaction: "15분이요? 그렇게 정확히 알려 주니 좀 낫네요.", reactionMood: "happy" },
           { kind: "soso", score: -5,
             text: "곧 들어가실 거예요. 조금만 더 기다려 주세요.",
             reaction: "'곧'이 언제냐고요.", reactionMood: "angry" },
@@ -98,7 +98,7 @@ const SCENARIOS = [
         choices: [
           { kind: "good", score: 15,
             text: "강민호 님, 제가 좀 더 편안한 곳으로 모시겠습니다. 상담실에서 자세히 말씀 나누시겠습니까?",
-            reaction: "...그래요, 가서 얘기합시다.", reactionMood: "upset" },
+            reaction: "그래요, 조용한 데서 얘기합시다.", reactionMood: "happy" },
           { kind: "soso", score: 0,
             text: "고객님, 목소리를 조금만 낮춰 주시겠습니까? 다른 분들이 계셔서요.",
             reaction: "지금 내가 시끄럽다는 거예요?", reactionMood: "angry" },
@@ -114,7 +114,7 @@ const SCENARIOS = [
         choices: [
           { kind: "good", score: 15,
             text: "바쁘신 중에 시간 내서 오셨는데 많이 답답하셨겠습니다. 제가 따뜻한 차 한 잔 준비해 오겠습니다.",
-            reaction: "(차를 받아 들며) ...고맙네요.", reactionMood: "neutral" },
+            reaction: "(차를 받아 들며) 고맙네요. 마음이 좀 풀리네요.", reactionMood: "happy" },
           { kind: "soso", score: 5,
             text: "네, 진료 순서가 되면 바로 불러 드리겠습니다.",
             reaction: "...네.", reactionMood: "upset" },
@@ -164,7 +164,7 @@ const SCENARIOS = [
         choices: [
           { kind: "good", score: 15,
             text: "(무릎을 굽혀 눈높이를 맞추고) 우와, 하윤이 오늘 토끼 머리핀 했네? 정말 예쁘다!",
-            reaction: "어머, 하윤아 예쁘대~ (아이가 울음을 멈춘다)", reactionMood: "neutral" },
+            reaction: "어머, 하윤아 예쁘대~ (아이가 울음을 멈춘다)", reactionMood: "happy" },
           { kind: "soso", score: 0,
             text: "하윤아, 울지 마. 금방 끝나.",
             reaction: "(아이가 계속 칭얼댄다) 하윤아, 뚝...", reactionMood: "upset" },
@@ -262,7 +262,7 @@ const SCENARIOS = [
         choices: [
           { kind: "good", score: 15,
             text: "네, 최영수 님! 바로 확인하겠습니다. 앞에 두 분 계시고, 약 10분 뒤에 들어가실 수 있습니다.",
-            reaction: "10분? 알았어요.", reactionMood: "neutral" },
+            reaction: "10분? 시원시원해서 좋네요.", reactionMood: "happy" },
           { kind: "soso", score: -5,
             text: "음... 잠시만요. 제가 한번 볼게요... 어디 보자...",
             reaction: "아이고, 답답하네.", reactionMood: "upset" },
@@ -278,7 +278,7 @@ const SCENARIOS = [
         choices: [
           { kind: "good", score: 15,
             text: "늦어져서 죄송합니다! 바로 진료실 상황을 확인하고 오겠습니다. (확인 후) 앞 환자분 진료가 길어져서 5분 정도 더 걸린다고 합니다.",
-            reaction: "5분이면 뭐... 기다리죠.", reactionMood: "neutral" },
+            reaction: "5분이요? 그 정도면 기다리죠. 확인해 줘서 고마워요.", reactionMood: "happy" },
           { kind: "soso", score: 0,
             text: "죄송합니다. 조금만 더 기다려 주시겠습니까?",
             reaction: "그러니까 얼마나 더요?", reactionMood: "upset" },
@@ -361,7 +361,7 @@ const SCENARIOS = [
         choices: [
           { kind: "good", score: 15,
             text: "네, 정수진 님 검사 잘 마치셨습니다. 협조해 주셔서 감사합니다. 귀가하시기 전에 꼭 지키셔야 할 주의 사항을 먼저 설명해 드리겠습니다.",
-            reaction: "아, 네. 들을게요.", reactionMood: "neutral" },
+            reaction: "아, 네. 잘 들을게요.", reactionMood: "happy" },
           { kind: "soso", score: -5,
             text: "네, 가셔도 돼요. 주의 사항은 이 종이에 다 적혀 있어요. (종이만 건넨다)",
             reaction: "...이거 다 읽어야 해요?", reactionMood: "neutral" },
@@ -377,7 +377,7 @@ const SCENARIOS = [
         choices: [
           { kind: "good", score: 25,
             text: "정수진 님, 이 부분은 꼭 기억해 주셔야 합니다. 수면 마취 약 때문에 오늘은 운전하시면 위험합니다. 보호자분께 연락드리거나 대중교통을 이용해 주시겠습니까?",
-            reaction: "아, 그렇구나... 남편한테 연락해 볼게요.", reactionMood: "neutral" },
+            reaction: "아, 그렇구나. 알려 주셔서 다행이에요. 남편한테 연락해 볼게요.", reactionMood: "happy" },
           { kind: "soso", score: -5,
             text: "운전은 안 하시는 게 좋긴 한데요...",
             reaction: "조금 쉬었다 가면 괜찮겠죠?", reactionMood: "neutral" },
@@ -459,7 +459,7 @@ const SCENARIOS = [
         choices: [
           { kind: "good", score: 15,
             text: "박동철 님, 많이 놀라셨겠습니다. 어떤 부분이 궁금하신지 말씀해 주시겠습니까?",
-            reaction: "...검사비가 들어간 거예요? 그것부터 말해 봐요.", reactionMood: "upset" },
+            reaction: "그래요, 차근차근 들어 볼게요. 검사비가 들어간 거예요?", reactionMood: "happy" },
           { kind: "soso", score: -5,
             text: "검사비가 포함된 거예요. 영수증 보시면 나와요.",
             reaction: "영수증 볼 줄 몰라서 묻는 거예요?", reactionMood: "angry" },
@@ -475,7 +475,7 @@ const SCENARIOS = [
         choices: [
           { kind: "good", score: 15,
             text: "미리 자세히 안내해 드리지 못해 정말 죄송합니다. 지금 진료비 내역을 하나씩 설명해 드리겠습니다.",
-            reaction: "그래요, 설명 좀 해 줘요.", reactionMood: "neutral" },
+            reaction: "그래요, 사과해 주니 좀 낫네요. 설명해 줘요.", reactionMood: "happy" },
           { kind: "soso", score: -5,
             text: "죄송합니다. 검사비가 원래 좀 비싸서요.",
             reaction: "원래 비싸면 미리 말을 해 줘야지.", reactionMood: "upset" },
@@ -494,7 +494,7 @@ const SCENARIOS = [
         choices: [
           { kind: "good", score: 15,
             text: "네, 내역서를 보시면서 하나씩 말씀드리겠습니다. 이 항목은 오늘 받으신 혈액 검사 비용이고, 이 항목이 진찰료입니다. 더 궁금하신 부분이 있으십니까?",
-            reaction: "음... 그렇게 나눠서 보니까 좀 알겠네.", reactionMood: "neutral" },
+            reaction: "음... 그렇게 나눠서 보니까 좀 알겠네.", reactionMood: "happy" },
           { kind: "soso", score: -5,
             text: "검사비는 검사하는 데 드는 비용이에요.",
             reaction: "그걸 누가 몰라요?", reactionMood: "upset" },
@@ -510,7 +510,7 @@ const SCENARIOS = [
         choices: [
           { kind: "good", score: 15,
             text: "박동철 님, 제가 좀 더 편안한 곳으로 모시겠습니다. 상담실에서 차근차근 말씀 나누시겠습니까?",
-            reaction: "...그래요, 그럽시다.", reactionMood: "neutral" },
+            reaction: "그래요, 그럽시다. 신경 써 줘서 고마워요.", reactionMood: "happy" },
           { kind: "soso", score: 0,
             text: "고객님, 목소리를 조금만 낮춰 주시겠습니까?",
             reaction: "내가 지금 목소리 크게 생겼어요?", reactionMood: "angry" },
