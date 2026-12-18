@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>산모관리 퀴즈</title>
+<meta name="claude:search" content="산욕기 산모관리 내용을 묻는 10문제 퀴즈입니다. O·X 문제와 4지선다 문제를 하나씩 풀면 바로 정답과 해설이 나오고, 마지막에 점수와 상·중·하 등급, 틀린 문제 다시 보기가 나옵니다. 민트색과 코랄색의 스마트폰 세로 화면 학습 퀴즈입니다.">
+<meta name="theme-color" content="#2bb3a3">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#e3f6f3,#0f2523);
+  --card:light-dark(#ffffff,#173431);
+  --ink:light-dark(#1f2d33,#e8f3f1);
+  --soft:light-dark(#55666d,#a9c2be);
+  --line:light-dark(#d3e3e6,#2b4c48);
+  --mint:#2bb3a3;--mint-d:light-dark(#1d8a7d,#5fd4c5);
+  --coral:#ef7a63;--coral-d:light-dark(#c9553f,#ff9c88);
+  --good:light-dark(#2f9e5b,#5fcf8a);--good-bg:light-dark(#e6f6ec,#173d27);
+  --bad:light-dark(#d0473c,#ff7f73);--bad-bg:light-dark(#fdecea,#43201d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+main{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:20px 16px 28px}
+.screen{display:none;flex:1;flex-direction:column;gap:16px}
+.screen.on{display:flex}
+h1{font-size:40px;line-height:1.1;margin:0;color:var(--mint-d)}
+h2{font-size:22px;line-height:1.35;margin:0}
+p{margin:0}
+.hero{background:var(--card);border-radius:24px;padding:22px 18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 20px rgba(20,80,70,.12)}
+.hero svg{width:100%;height:auto;max-height:230px}
+.lead{color:var(--soft)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--bg);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--mint-d);font-weight:700}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:999px;padding:12px 20px;font-size:19px;font-weight:800;background:var(--mint);color:#fff;box-shadow:0 4px 0 #1d8a7d}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1d8a7d}
+.btn.alt{background:var(--card);color:var(--mint-d);box-shadow:0 4px 0 var(--line)}
+.note{font-size:13px;color:var(--soft);text-align:center}
+.top{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--soft);font-size:15px}
+.bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--coral);border-radius:99px;transition:width .3s}
+.qcard{background:var(--card);border-radius:22px;padding:20px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 20px rgba(20,80,70,.1)}
+.kind{font-size:14px;font-weight:800;color:var(--coral-d)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opts.ox{flex-direction:row}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:17px}
+.opt b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--mint-d);font-size:15px}
+.ox .opt{flex:1;justify-content:center;min-height:110px;font-size:56px;font-weight:900;border-radius:22px}
+.ox .opt.o{color:var(--mint-d)}.ox .opt.x{color:var(--coral-d)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.dim{opacity:.5}
+.fb{border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:var(--good-bg)}.fb.no{background:var(--bad-bg)}
+.fb strong{font-size:19px}
+.fb.ok strong{color:var(--good)}.fb.no strong{color:var(--bad)}
+.score{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.big{font-size:64px;font-weight:900;line-height:1;color:var(--mint-d)}
+.big small{font-size:28px;color:var(--soft)}
+.grade{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;padding:4px 18px;font-weight:800;font-size:20px}
+.review{display:flex;flex-direction:column;gap:10px}
+.rv{background:var(--card);border-radius:16px;padding:14px;border-inline-start:6px solid var(--bad);display:flex;flex-direction:column;gap:4px;font-size:15px}
+.rv .a{color:var(--good);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <!-- 시작 -->
+  <section class="screen on" id="start">
+    <div class="hero">
+      <svg viewBox="0 0 320 200" role="img" aria-label="아기를 안고 있는 산모 그림">
+        <circle cx="160" cy="100" r="92" fill="#e3f6f3"/>
+        <path d="M92 196c0-50 30-82 68-82s68 32 68 82z" fill="#2bb3a3"/>
+        <circle cx="160" cy="70" r="30" fill="#f6d2bd"/>
+        <path d="M128 70c0-26 16-40 34-40 20 0 32 16 32 34-8-10-22-16-36-14-12 2-22 10-30 20z" fill="#5a3b2e"/>
+        <circle cx="150" cy="72" r="2.6" fill="#1f2d33"/><circle cx="172" cy="72" r="2.6" fill="#1f2d33"/>
+        <path d="M152 84q9 7 18 0" stroke="#c9553f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <ellipse cx="166" cy="146" rx="44" ry="26" fill="#ffffff"/>
+        <circle cx="146" cy="138" r="17" fill="#f6d2bd"/>
+        <path d="M140 136q3 3 6 0M150 136q3 3 6 0" stroke="#1f2d33" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M118 150q30 22 92 0" stroke="#1d8a7d" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M250 50c-6-10-22-6-20 6 2 10 20 20 20 20s18-10 20-20c2-12-14-16-20-6z" fill="#ef7a63"/>
+        <path d="M68 60c-4-7-15-4-14 4 1 7 14 14 14 14s13-7 14-14c1-8-10-11-14-4z" fill="#ef7a63" opacity=".6"/>
+      </svg>
+      <h1>산모관리 퀴즈</h1>
+      <p class="lead">분만 후 산모를 어떻게 돌봐야 할까요? 10문제를 풀고 내 실력을 확인해 보세요.</p>
+      <div class="pills"><span class="pill">10문제</span><span class="pill">O·X 4문제</span><span class="pill">4지선다 6문제</span></div>
+    </div>
+    <button class="btn" id="go" type="button">퀴즈 시작</button>
+    <p class="note" id="best"></p>
+  </section>
+
+  <!-- 문제 -->
+  <section class="screen" id="quiz">
+    <div class="top"><span id="count">1 / 10</span><div class="bar"><i id="prog"></i></div><span id="pts">0점</span></div>
+    <div class="qcard">
+      <span class="kind" id="kind"></span>
+      <h2 id="q"></h2>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb" hidden></div>
+    <button class="btn" id="next" type="button" hidden>다음 문제</button>
+  </section>
+
+  <!-- 결과 -->
+  <section class="screen" id="result">
+    <div class="hero score">
+      <p class="lead">내 점수</p>
+      <p class="big"><span id="final">0</span><small> / 10</small></p>
+      <span class="grade" id="grade"></span>
+      <p id="msg"></p>
+      <p class="note" id="when"></p>
+    </div>
+    <h2 id="rvTitle">틀린 문제 다시 보기</h2>
+    <div class="review" id="review"></div>
+    <button class="btn" id="again" type="button">다시 풀기</button>
+    <button class="btn alt" id="wrongOnly" type="button">틀린 문제만 다시 풀기</button>
+  </section>
+  <p class="note" style="margin-top:18px">모성간호 교재의 일반적인 산욕기 간호 내용으로 만든 문제입니다. 수업 교재와 숫자나 표현이 다르면 교재를 따르세요.</p>
+</main>
+
+<script>
+{
+// ── 문제 (answer: ox는 true=O / false=X, 객관식은 정답 보기의 번호. 맨 위가 0) ──
+const QUIZ = [
+  { type:"choice", q:"분만 후 생식기가 임신 전 상태로 회복되는 '산욕기'는 보통 얼마 동안인가요?",
+    choices:["약 6주","약 1주","약 3개월","약 6개월"], answer:0,
+    explain:"산욕기는 분만 후 약 6주(6~8주) 동안입니다. 이 시기에 자궁이 원래 크기로 돌아오고 오로가 멈춥니다." },
+  { type:"choice", q:"분만 후 오로(산후 질 분비물)의 색이 바뀌는 순서로 알맞은 것은?",
+    choices:["적색 오로 → 갈색(장액성) 오로 → 백색 오로","백색 오로 → 갈색 오로 → 적색 오로","갈색 오로 → 적색 오로 → 백색 오로","적색 오로 → 백색 오로 → 갈색 오로"], answer:0,
+    explain:"처음 3일쯤은 피가 섞인 적색 오로, 그다음 약 10일까지 갈색(장액성) 오로, 그 뒤 백색 오로로 바뀝니다. 붉은 오로가 다시 많아지거나 냄새가 나면 바로 보고합니다." },
+  { type:"ox", q:"분만 후 자궁저부는 하루에 약 1cm(손가락 한 마디 폭)씩 내려가, 10일쯤 지나면 배 위에서 만져지지 않는다.", answer:true,
+    explain:"분만 직후 배꼽 근처에서 만져지던 자궁저부는 하루 약 1cm씩 내려가 10일 무렵 골반 안으로 들어갑니다. 이것을 자궁퇴축이라고 합니다." },
+  { type:"choice", q:"분만 후 산모의 자궁저부를 만졌더니 단단하지 않고 물렁합니다. 가장 먼저 할 간호는?",
+    choices:["자궁저부를 부드럽게 마사지한다","물을 마시지 못하게 한다","그대로 두고 다음 관찰 시간까지 기다린다","산모를 바로 걷게 한다"], answer:0,
+    explain:"자궁이 물렁하면 수축이 잘 안 되어 출혈이 많아질 수 있습니다. 자궁저부를 부드럽게 마사지해 단단해지게 하고, 출혈량을 확인해 보고합니다." },
+  { type:"ox", q:"방광이 소변으로 가득 차 있으면 자궁 수축을 방해해 산후 출혈의 위험이 커진다.", answer:true,
+    explain:"꽉 찬 방광은 자궁을 밀어 올려 수축을 방해합니다. 분만 후 6~8시간 안에 스스로 소변을 보는지 확인합니다." },
+  { type:"choice", q:"산후 출혈의 가장 흔한 원인은 무엇인가요?",
+    choices:["자궁이완(자궁이 잘 수축하지 않음)","유방울혈","회음부 부종","산후 우울감"], answer:0,
+    explain:"산후 출혈은 자궁근이 잘 수축하지 않는 자궁이완 때문에 가장 많이 생깁니다. 그래서 자궁저부의 높이와 단단한 정도를 자주 확인합니다." },
+  { type:"choice", q:"회음부를 깨끗하게 닦는 방법으로 알맞은 것은?",
+    choices:["앞(요도 쪽)에서 뒤(항문 쪽)로 닦는다","뒤에서 앞으로 닦는다","앞뒤로 여러 번 문질러 닦는다","상처가 나을 때까지 닦지 않는다"], answer:0,
+    explain:"항문 쪽 세균이 요도와 질로 옮겨 가지 않도록 앞에서 뒤로 한 번씩 닦습니다. 패드도 앞에서 뒤로 대고 자주 갈아 줍니다." },
+  { type:"ox", q:"초유는 양이 적고 노란색이므로 버리고, 하얀 성숙유가 나올 때부터 먹이는 것이 좋다.", answer:false,
+    explain:"초유에는 면역글로불린(IgA) 같은 면역 물질이 많아 신생아를 감염으로부터 지켜 줍니다. 양이 적어도 꼭 먹입니다." },
+  { type:"choice", q:"젖이 불어 유방이 단단하고 아픈 '유방울혈'을 줄이는 방법으로 알맞은 것은?",
+    choices:["아기에게 젖을 자주 물린다","젖이 줄어들도록 수유를 멈춘다","붕대로 유방을 꽉 감는다","아플 때는 한쪽 젖만 먹인다"], answer:0,
+    explain:"젖을 자주 빨려 유방을 비워 주는 것이 가장 좋습니다. 수유 전에는 따뜻한 찜질로 젖이 잘 나오게 하고, 수유 뒤에는 차가운 찜질로 부기와 통증을 줄입니다." },
+  { type:"ox", q:"분만 후 며칠 안에 이유 없이 눈물이 나고 기분이 가라앉는 산후 우울감은 흔하며, 대개 2주 안에 좋아진다.", answer:true,
+    explain:"산후 우울감(마터니티 블루스)은 많은 산모가 겪고 대부분 저절로 좋아집니다. 2주가 넘도록 계속되거나 아기를 돌보기 힘들 정도라면 산후우울증을 의심하고 전문가 상담을 권합니다." }
+];
+const KEY = "maternal-quiz-best";
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let S = { screen:"start", order:[], idx:0, score:0, wrong:[], picked:null, optOrder:[], total:10, doneAt:"" };
+
+const hot = window.claude?.hot;
+hot?.snapshot(() => S);
+
+function loadBest(){ try { const b = localStorage.getItem(KEY); return b ? JSON.parse(b) : null; } catch { return null; } }
+function showBest(){ const b = loadBest(); $("best").textContent = b ? `지난 최고 점수: ${b} / 10` : ""; }
+
+function show(name){ S.screen = name; for (const s of document.querySelectorAll(".screen")) s.classList.toggle("on", s.id === name); window.scrollTo(0,0); }
+
+function begin(list){
+  S.order = shuffle(list); S.idx = 0; S.score = 0; S.wrong = []; S.picked = null; S.total = list.length;
+  newQuestion(); show("quiz");
+}
+function newQuestion(){
+  const q = QUIZ[S.order[S.idx]];
+  S.picked = null;
+  S.optOrder = q.type === "ox" ? [true,false] : shuffle(q.choices.map((_, i) => i));
+  drawQuestion();
+}
+function drawQuestion(){
+  const q = QUIZ[S.order[S.idx]];
+  $("count").textContent = `${S.idx + 1} / ${S.total}`;
+  $("prog").style.width = `${(S.idx / S.total) * 100}%`;
+  $("pts").textContent = `${S.score}점`;
+  $("kind").textContent = q.type === "ox" ? "O·X 문제" : "알맞은 것을 고르세요";
+  $("q").textContent = q.q;
+  const box = $("opts");
+  box.className = "opts" + (q.type === "ox" ? " ox" : "");
+  box.innerHTML = q.type === "ox"
+    ? `<button class="opt o" type="button" data-v="true" aria-label="O, 맞다">O</button><button class="opt x" type="button" data-v="false" aria-label="X, 틀리다">X</button>`
+    : S.optOrder.map((ci, n) => `<button class="opt" type="button" data-v="${ci}"><b>${n + 1}</b><span></span></button>`).join("");
+  if (q.type !== "ox") box.querySelectorAll(".opt span").forEach((sp, n) => sp.textContent = q.choices[S.optOrder[n]]);
+  $("fb").hidden = true; $("next").hidden = true;
+  if (S.picked !== null) reveal();
+}
+function isRight(q, v){ return q.type === "ox" ? v === q.answer : v === q.answer; }
+function pick(raw){
+  if (S.picked !== null) return;
+  const q = QUIZ[S.order[S.idx]];
+  const v = q.type === "ox" ? raw === "true" : Number(raw);
+  S.picked = v;
+  if (isRight(q, v)) S.score++; else S.wrong.push(S.order[S.idx]);
+  reveal();
+}
+function reveal(){
+  const q = QUIZ[S.order[S.idx]];
+  const ok = isRight(q, S.picked);
+  for (const b of $("opts").querySelectorAll(".opt")) {
+    const v = q.type === "ox" ? b.dataset.v === "true" : Number(b.dataset.v);
+    b.disabled = true;
+    if (v === q.answer) b.classList.add("right");
+    else if (v === S.picked) b.classList.add("wrong");
+    else b.classList.add("dim");
+  }
+  const ans = q.type === "ox" ? (q.answer ? "O" : "X") : q.choices[q.answer];
+  const fb = $("fb");
+  fb.className = "fb " + (ok ? "ok" : "no");
+  fb.innerHTML = `<strong></strong><p class="ans"></p><p class="ex"></p>`;
+  fb.querySelector("strong").textContent = ok ? "정답이에요!" : "아쉬워요!";
+  fb.querySelector(".ans").textContent = ok ? "" : `정답: ${ans}`;
+  fb.querySelector(".ex").textContent = q.explain;
+  fb.hidden = false;
+  $("pts").textContent = `${S.score}점`;
+  $("prog").style.width = `${((S.idx + 1) / S.total) * 100}%`;
+  $("next").textContent = S.idx + 1 < S.total ? "다음 문제" : "결과 보기";
+  $("next").hidden = false;
+  $("next").focus({ preventScroll:true });
+}
+function next(){
+  if (S.idx + 1 < S.total) { S.idx++; newQuestion(); window.scrollTo(0,0); }
+  else finish();
+}
+function finish(){
+  const d = new Date();
+  S.doneAt = `${d.getMonth() + 1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+  if (S.total === QUIZ.length) {
+    try { const b = loadBest(); if (b === null || S.score > b) localStorage.setItem(KEY, JSON.stringify(S.score)); } catch {}
+  }
+  drawResult(); show("result");
+}
+function drawResult(){
+  const pct = S.score / S.total;
+  const [g, m] = pct >= .8 ? ["상", "산모관리 박사! 산모를 믿고 맡길 수 있겠어요."]
+               : pct >= .5 ? ["중", "잘했어요. 틀린 문제를 한 번 더 살펴보세요."]
+               : ["하", "다시 도전해 볼까요? 해설을 읽으면 금방 늘어요."];
+  $("final").textContent = S.score;
+  document.querySelector(".big small").textContent = ` / ${S.total}`;
+  $("grade").textContent = `등급 ${g}`;
+  $("msg").textContent = m;
+  $("when").textContent = `완료 ${S.doneAt}`;
+  $("rvTitle").hidden = $("wrongOnly").hidden = S.wrong.length === 0;
+  $("review").innerHTML = S.wrong.map(() => `<div class="rv"><p class="t"></p><p class="a"></p><p class="e"></p></div>`).join("");
+  $("review").querySelectorAll(".rv").forEach((el, n) => {
+    const q = QUIZ[S.wrong[n]];
+    el.querySelector(".t").textContent = q.q;
+    el.querySelector(".a").textContent = "정답: " + (q.type === "ox" ? (q.answer ? "O" : "X") : q.choices[q.answer]);
+    el.querySelector(".e").textContent = q.explain;
+  });
+}
+
+$("go").addEventListener("click", () => begin(QUIZ.map((_, i) => i)));
+$("opts").addEventListener("click", e => { const b = e.target.closest(".opt"); if (b) pick(b.dataset.v); });
+$("next").addEventListener("click", next);
+$("again").addEventListener("click", () => begin(QUIZ.map((_, i) => i)));
+$("wrongOnly").addEventListener("click", () => begin(S.wrong.slice()));
+
+function start(data){
+  if (data && data.screen && data.order?.length) {
+    S = Object.assign(S, data);
+    if (S.screen === "quiz") drawQuestion();
+    if (S.screen === "result") drawResult();
+    show(S.screen);
+  }
+  showBest();
+}
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
