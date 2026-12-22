@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고객응대 관리 퀴즈</title>
+<meta name="claude:search" content="병원 고객응대(환자 응대) 관리 내용을 묻는 10문제 4지선다 퀴즈입니다. 축제 부스에서 한 사람씩 풀고, 답을 고르면 정답과 해설, 교재 쪽수가 나오며 기준 점수를 넘으면 상품 획득 화면이 나옵니다. 민트색과 코랄색의 스마트폰 세로 화면 학습 게임입니다.">
+<meta name="theme-color" content="#2bb3a3">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#e3f6f3,#0f2523);
+  --card:light-dark(#ffffff,#173431);
+  --ink:light-dark(#1f2d33,#e8f3f1);
+  --soft:light-dark(#55666d,#a9c2be);
+  --line:light-dark(#d3e3e6,#2b4c48);
+  --mint:#2bb3a3;--mint-d:light-dark(#1d8a7d,#5fd4c5);
+  --coral:#ef7a63;--coral-d:light-dark(#c9553f,#ff9c88);
+  --good:light-dark(#2f9e5b,#5fcf8a);--good-bg:light-dark(#e6f6ec,#173d27);
+  --bad:light-dark(#d0473c,#ff7f73);--bad-bg:light-dark(#fdecea,#43201d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+main{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:20px 16px 28px}
+.screen{display:none;flex:1;flex-direction:column;gap:16px}
+.screen.on{display:flex}
+h1{font-size:38px;line-height:1.1;margin:0;color:var(--mint-d)}
+h2{font-size:21px;line-height:1.4;margin:0}
+p{margin:0}
+.hero{background:var(--card);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(20,80,70,.12)}
+.hero img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.hero .in{padding:18px;display:flex;flex-direction:column;gap:12px}
+.tag{align-self:flex-start;background:var(--coral);color:#fff;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800}
+.lead{color:var(--soft)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.rules div{background:var(--bg);border-radius:14px;padding:10px 4px;font-size:13px;color:var(--soft)}
+.rules b{display:block;font-size:22px;color:var(--mint-d)}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:999px;padding:12px 20px;font-size:19px;font-weight:800;background:var(--mint);color:#fff;box-shadow:0 4px 0 #1d8a7d}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1d8a7d}
+.btn.alt{background:var(--card);color:var(--mint-d);box-shadow:0 4px 0 var(--line)}
+.note{font-size:13px;color:var(--soft);text-align:center}
+.top{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--soft);font-size:15px}
+.bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--coral);border-radius:99px;transition:width .3s}
+.qcard{background:var(--card);border-radius:22px;padding:20px 18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 20px rgba(20,80,70,.1)}
+.kind{font-size:14px;font-weight:800;color:var(--coral-d)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:17px}
+.opt b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--mint-d);font-size:15px}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.dim{opacity:.5}
+.fb{border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:var(--good-bg)}.fb.no{background:var(--bad-bg)}
+.fb strong{font-size:19px}
+.fb.ok strong{color:var(--good)}.fb.no strong{color:var(--bad)}
+.fb .src{font-size:13px;color:var(--soft)}
+.score{text-align:center;align-items:center;padding:24px 18px;gap:8px}
+.big{font-size:72px;font-weight:900;line-height:1;color:var(--mint-d)}
+.big small{font-size:30px;color:var(--soft)}
+.prize{font-size:30px;font-weight:900;line-height:1.2}
+.prize.win{color:var(--coral-d)}
+.prize.lose{color:var(--soft);font-size:24px}
+.when{font-size:18px;font-weight:700}
+.review{display:flex;flex-direction:column;gap:10px}
+.rv{background:var(--card);border-radius:16px;padding:14px;border-inline-start:6px solid var(--bad);display:flex;flex-direction:column;gap:4px;font-size:15px}
+.rv .a{color:var(--good);font-weight:700}
+.err{background:var(--bad-bg);color:var(--bad);border-radius:16px;padding:16px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <!-- 시작 -->
+  <section class="screen on" id="start">
+    <div class="hero">
+      <img src="images/hero.jpg" width="1000" height="562" alt="병원 접수 창구에서 코디네이터가 손을 흔들며 할머니, 아이 엄마, 아이를 맞이하는 그림">
+      <div class="in">
+        <span class="tag">축제 도전 퀴즈</span>
+        <h1 id="title">고객응대 관리 퀴즈</h1>
+        <p class="lead">병원 코디네이터라면 이 정도는 알아야죠! 그럴듯한 보기 속에서 진짜 정답을 찾아보세요.</p>
+        <div class="rules">
+          <div><b id="rN">10</b>문제</div>
+          <div><b>4</b>지선다</div>
+          <div><b id="rP">8</b>개 이상 상품</div>
+        </div>
+      </div>
+    </div>
+    <button class="btn" id="go" type="button">도전 시작</button>
+    <p class="err" id="err" hidden>문제 파일(quiz.js)을 불러오지 못했습니다. quiz.js 파일의 따옴표와 쉼표를 확인해 주세요.</p>
+  </section>
+
+  <!-- 문제 -->
+  <section class="screen" id="quiz">
+    <div class="top"><span id="count">1 / 10</span><div class="bar"><i id="prog"></i></div><span id="pts">0점</span></div>
+    <div class="qcard">
+      <span class="kind" id="kind"></span>
+      <h2 id="q"></h2>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb" hidden></div>
+    <button class="btn" id="next" type="button" hidden>다음 문제</button>
+  </section>
+
+  <!-- 결과 -->
+  <section class="screen" id="result">
+    <div class="hero score">
+      <p class="lead">내 점수</p>
+      <p class="big"><span id="final">0</span><small id="of"> / 10</small></p>
+      <p class="prize" id="prize"></p>
+      <p id="msg"></p>
+      <p class="when" id="when"></p>
+    </div>
+    <button class="btn" id="nextPerson" type="button">다음 사람 도전하기</button>
+    <h2 id="rvTitle">틀린 문제 해설</h2>
+    <div class="review" id="review"></div>
+  </section>
+  <p class="note" style="margin-top:18px">문제 근거: NCS 학습모듈 「환자 응대하기」 학습3·4</p>
+</main>
+
+<script src="quiz.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const ok = typeof QUIZ !== "undefined" && Array.isArray(QUIZ) && QUIZ.length > 0;
+const SET = Object.assign({ title:"고객응대 관리 퀴즈", prizeScore:8, shuffleQuestions:true, shuffleChoices:true },
+  typeof QUIZ_SETTINGS !== "undefined" ? QUIZ_SETTINGS : {});
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const kinds = q => /옳지 않은|아닌 것/.test(q) ? "옳지 않은 것을 고르세요" : "알맞은 것을 고르세요";
+
+let S = { screen:"start", order:[], idx:0, score:0, wrong:[], picked:null, optOrder:[], doneAt:"" };
+const hot = window.claude?.hot;
+hot?.snapshot(() => S);
+
+function show(name){ S.screen = name; for (const s of document.querySelectorAll(".screen")) s.classList.toggle("on", s.id === name); window.scrollTo(0,0); }
+
+function begin(){
+  const all = QUIZ.map((_, i) => i);
+  S.order = SET.shuffleQuestions ? shuffle(all) : all;
+  S.idx = 0; S.score = 0; S.wrong = []; S.doneAt = "";
+  newQuestion(); show("quiz");
+}
+function newQuestion(){
+  const q = QUIZ[S.order[S.idx]];
+  const idx = q.choices.map((_, i) => i);
+  S.picked = null;
+  S.optOrder = SET.shuffleChoices ? shuffle(idx) : idx;
+  drawQuestion();
+}
+function drawQuestion(){
+  const q = QUIZ[S.order[S.idx]], n = S.order.length;
+  $("count").textContent = `${S.idx + 1} / ${n}`;
+  $("prog").style.width = `${(S.idx / n) * 100}%`;
+  $("pts").textContent = `${S.score}점`;
+  $("kind").textContent = kinds(q.q);
+  $("q").textContent = q.q;
+  $("opts").innerHTML = S.optOrder.map((ci, k) => `<button class="opt" type="button" data-v="${ci}"><b>${k + 1}</b><span></span></button>`).join("");
+  $("opts").querySelectorAll(".opt span").forEach((sp, k) => sp.textContent = q.choices[S.optOrder[k]]);
+  $("fb").hidden = true; $("next").hidden = true;
+  if (S.picked !== null) reveal();
+}
+function pick(v){
+  if (S.picked !== null) return;
+  const q = QUIZ[S.order[S.idx]];
+  S.picked = v;
+  if (v === q.answer) S.score++; else S.wrong.push(S.order[S.idx]);
+  reveal();
+}
+function reveal(){
+  const q = QUIZ[S.order[S.idx]], n = S.order.length, right = S.picked === q.answer;
+  for (const b of $("opts").querySelectorAll(".opt")) {
+    const v = Number(b.dataset.v);
+    b.disabled = true;
+    b.classList.add(v === q.answer ? "right" : v === S.picked ? "wrong" : "dim");
+  }
+  const fb = $("fb");
+  fb.className = "fb " + (right ? "ok" : "no");
+  fb.innerHTML = `<strong></strong><p class="ans"></p><p class="ex"></p><p class="src"></p>`;
+  fb.querySelector("strong").textContent = right ? "정답이에요!" : "아쉬워요!";
+  fb.querySelector(".ans").textContent = right ? "" : `정답: ${q.choices[q.answer]}`;
+  fb.querySelector(".ex").textContent = q.explain || "";
+  fb.querySelector(".src").textContent = q.basis || "";
+  fb.hidden = false;
+  $("pts").textContent = `${S.score}점`;
+  $("prog").style.width = `${((S.idx + 1) / n) * 100}%`;
+  $("next").textContent = S.idx + 1 < n ? "다음 문제" : "결과 보기";
+  $("next").hidden = false;
+  $("next").focus({ preventScroll:true });
+}
+function next(){
+  if (S.idx + 1 < S.order.length) { S.idx++; newQuestion(); window.scrollTo(0,0); return; }
+  const d = new Date();
+  S.doneAt = `${d.getMonth() + 1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+  drawResult(); show("result");
+}
+function drawResult(){
+  const n = S.order.length, win = S.score >= SET.prizeScore;
+  $("final").textContent = S.score;
+  $("of").textContent = ` / ${n}`;
+  const p = $("prize");
+  p.className = "prize " + (win ? "win" : "lose");
+  p.textContent = win ? "🎉 상품 획득!" : `${SET.prizeScore}개부터 상품이에요`;
+  $("msg").textContent = win ? "이 화면을 부스 스태프에게 보여 주세요." : "아깝네요! 해설을 읽고 다시 도전해 보세요.";
+  $("when").textContent = `완료 ${S.doneAt}`;
+  $("rvTitle").hidden = S.wrong.length === 0;
+  $("review").innerHTML = S.wrong.map(() => `<div class="rv"><p class="t"></p><p class="a"></p><p class="e"></p></div>`).join("");
+  $("review").querySelectorAll(".rv").forEach((el, k) => {
+    const q = QUIZ[S.wrong[k]];
+    el.querySelector(".t").textContent = q.q;
+    el.querySelector(".a").textContent = "정답: " + q.choices[q.answer];
+    el.querySelector(".e").textContent = q.explain || "";
+  });
+}
+function reset(){ S = { screen:"start", order:[], idx:0, score:0, wrong:[], picked:null, optOrder:[], doneAt:"" }; show("start"); }
+
+function start(data){
+  if (!ok) { $("go").hidden = true; $("err").hidden = false; return; }
+  document.title = SET.title; $("title").textContent = SET.title;
+  $("rN").textContent = QUIZ.length; $("rP").textContent = SET.prizeScore;
+  $("go").addEventListener("click", begin);
+  $("opts").addEventListener("click", e => { const b = e.target.closest(".opt"); if (b) pick(Number(b.dataset.v)); });
+  $("next").addEventListener("click", next);
+  $("nextPerson").addEventListener("click", reset);
+  if (data && data.screen && data.order?.length) {
+    S = Object.assign(S, data);
+    if (S.screen === "quiz") drawQuestion();
+    if (S.screen === "result") drawResult();
+    show(S.screen);
+  }
+}
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
